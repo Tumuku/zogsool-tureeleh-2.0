@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f7f2">
+  <title>smoothr — Хотын хэмнэлээ ол</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17231e;
+      --muted: #64736b;
+      --green: #2f704f;
+      --green-dark: #214f39;
+      --mint: #e6efe7;
+      --paper: #f6f7f2;
+      --line: #e5e9e2;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(1120px, calc(100% - 48px)); margin: 0 auto; }
+    .topbar { height: 82px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; font-size: 23px; font-weight: 800; letter-spacing: -1.2px; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; color: white; background: var(--green); border-radius: 12px; }
+    .brand-mark svg { width: 21px; height: 21px; }
+    .nav { display: flex; align-items: center; gap: 30px; }
+    .nav a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 550; }
+    .nav a:hover { color: var(--green); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .button { min-height: 44px; padding: 0 19px; border: 0; border-radius: 12px; font-size: 14px; font-weight: 700; transition: .18s ease; }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--green); color: white; box-shadow: 0 5px 14px #2f704f24; }
+    .button-primary:hover { background: var(--green-dark); }
+    .button-quiet { color: var(--ink); background: transparent; }
+    .button-outline { border: 1px solid #dce3da; color: var(--ink); background: white; }
+    .hero { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 56px; padding: 55px 0 69px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 8px 12px; border: 1px solid #dce8dd; border-radius: 100px; color: var(--green-dark); background: #edf4ed; font-size: 12px; font-weight: 700; letter-spacing: .25px; }
+    .eyebrow-dot { width: 7px; height: 7px; background: #5da778; border-radius: 50%; }
+    h1 { max-width: 570px; margin: 21px 0 18px; font-size: clamp(42px, 5.3vw, 66px); line-height: 1.04; letter-spacing: -3.4px; }
+    h1 em { color: var(--green); font-style: normal; }
+    .hero-copy { max-width: 490px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; gap: 12px; margin-top: 29px; }
+    .hero-actions .button { min-height: 51px; padding: 0 22px; }
+    .fine-print { margin-top: 17px; color: #859189; font-size: 12px; }
+    .visual { position: relative; min-height: 426px; display: grid; place-items: center; overflow: hidden; border-radius: 28px; background: #dce9dd; }
+    .visual::before, .visual::after { position: absolute; content: ""; border: 1px solid #ffffff85; border-radius: 50%; }
+    .visual::before { width: 350px; height: 350px; }
+    .visual::after { width: 475px; height: 475px; }
+    .city { position: absolute; right: 0; bottom: 0; left: 0; height: 145px; background: #c9dbc9; clip-path: polygon(0 41%, 12% 41%, 12% 12%, 23% 12%, 23% 53%, 35% 53%, 35% 23%, 47% 23%, 47% 46%, 60% 46%, 60% 0, 72% 0, 72% 34%, 84% 34%, 84% 15%, 100% 15%, 100% 100%, 0 100%); opacity: .8; }
+    .parking-card { position: relative; z-index: 1; width: min(310px, 78%); padding: 19px; border: 1px solid #ffffffbd; border-radius: 22px; background: #ffffffed; box-shadow: 0 24px 70px #3149382e; transform: rotate(-3deg); }
+    .map { position: relative; height: 158px; overflow: hidden; border-radius: 14px; background: #e8eee3; }
+    .map::before { position: absolute; inset: -20px; content: ""; background: repeating-linear-gradient(35deg, transparent 0 29px, #fff 30px 39px, transparent 40px 67px), repeating-linear-gradient(120deg, transparent 0 50px, #d6e1d3 51px 54px, transparent 55px 80px); }
+    .map-road { position: absolute; top: 72px; left: -20px; width: 360px; height: 15px; background: #fff; transform: rotate(-16deg); box-shadow: 0 1px 3px #8d9d8b27; }
+    .map-pin { position: absolute; top: 44px; left: 52%; width: 42px; height: 42px; display: grid; place-items: center; border: 4px solid white; border-radius: 50% 50% 50% 4px; color: white; background: var(--green); box-shadow: 0 5px 14px #25493150; transform: rotate(-45deg); }
+    .map-pin span { font-size: 14px; font-weight: 800; transform: rotate(45deg); }
+    .card-label { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 5px; font-size: 14px; font-weight: 750; }
+    .available { padding: 5px 8px; border-radius: 7px; color: #34704c; background: #e7f2e8; font-size: 10px; font-weight: 750; }
+    .card-address { color: var(--muted); font-size: 12px; }
+    .card-price { display: flex; justify-content: space-between; align-items: center; margin-top: 15px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+    .card-price strong { color: var(--ink); font-size: 16px; }
+    .floating-note { position: absolute; z-index: 2; right: 5%; bottom: 14%; display: flex; align-items: center; gap: 10px; padding: 12px 15px; border: 1px solid #ffffffbd; border-radius: 13px; background: white; box-shadow: 0 10px 28px #31493818; font-size: 12px; font-weight: 700; }
+    .note-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 9px; color: var(--green); background: var(--mint); font-size: 15px; }
+    .benefits { padding: 51px 0 61px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 27px; }
+    .section-heading h2 { margin: 0; font-size: 30px; letter-spacing: -1.1px; }
+    .section-heading p { max-width: 390px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .benefit-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 13px; }
+    .benefit { min-height: 134px; padding: 19px; border: 1px solid var(--line); border-radius: 17px; background: #fff; }
+    .benefit-icon { width: 35px; height: 35px; display: grid; place-items: center; margin-bottom: 15px; border-radius: 11px; color: var(--green); background: var(--mint); font-size: 17px; }
+    .benefit strong { display: block; font-size: 14px; letter-spacing: -.15px; }
+    .rent-section { display: none; padding: 57px 0 72px; border-top: 1px solid var(--line); }
+    .rent-section.visible { display: block; animation: appear .35s ease both; }
+    body.rent-page {
+      background-color: #eaf1e9;
+      background-image:
+        linear-gradient(28deg, transparent 48%, #ffffff61 49%, #ffffff61 51%, transparent 52%),
+        linear-gradient(148deg, transparent 47%, #d2e1d366 48%, #d2e1d366 49%, transparent 50%),
+        radial-gradient(ellipse at 18% 22%, #dceadd 0 1.5px, transparent 2.5px),
+        radial-gradient(ellipse at 78% 68%, #dceadd 0 1.5px, transparent 2.5px);
+      background-size: 520px 390px, 620px 480px, 56px 56px, 56px 56px;
+      background-position: 0 0, 100px 40px, 0 0, 16px 16px;
+    }
+    body.rent-page #shiidel, body.rent-page #davuu-tal, body.rent-page footer { display: none; }
+    body.rent-page .nav, body.rent-page .nav-actions { display: none; }
+    body.rent-page .topbar { justify-content: flex-start; }
+    body.rent-page .rent-section { min-height: calc(100vh - 135px); border-top: 0; }
+    .rent-header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 24px; }
+    .rent-header h2 { margin: 0 0 8px; font-size: 31px; letter-spacing: -1px; }
+    .rent-header p { margin: 0; color: var(--muted); font-size: 14px; }
+    .spot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .spot { overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: white; }
+    .spot-art { height: 132px; position: relative; overflow: hidden; background: #e4ede3; }
+    .spot-art::before { position: absolute; inset: 0; content: ""; opacity: .8; background: repeating-linear-gradient(110deg, transparent 0 30px, #fff 31px 40px, transparent 41px 72px); }
+    .spot-art::after { position: absolute; top: 65px; left: -10px; width: 110%; height: 18px; content: ""; background: #fff; transform: rotate(-10deg); }
+    .spot-art .map-pin { top: 34px; left: 47%; width: 36px; height: 36px; }
+    .spot-content { padding: 16px; }
+    .spot-name { margin: 0 0 5px; font-size: 15px; }
+    .spot-address { color: var(--muted); font-size: 12px; }
+    .spot-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+    .spot-bottom strong { font-size: 15px; }
+    .spot-bottom small { color: var(--muted); font-size: 11px; }
+    .spot-bottom button { min-height: 35px; padding: 0 12px; border: 0; border-radius: 9px; color: white; background: var(--green); font-size: 12px; font-weight: 700; }
+    footer { padding: 25px 0; border-top: 1px solid var(--line); color: #829087; font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .modal-backdrop { position: fixed; z-index: 10; inset: 0; display: none; place-items: center; padding: 20px; background: #14251dc2; backdrop-filter: blur(5px); }
+    .modal-backdrop.open { display: grid; animation: appear .18s ease both; }
+    .modal { position: relative; width: min(440px, 100%); max-height: min(92vh, 760px); overflow-y: auto; padding: 31px; border-radius: 22px; background: white; box-shadow: 0 24px 80px #0003; }
+    .modal-close { position: absolute; top: 15px; right: 15px; width: 34px; height: 34px; border: 0; border-radius: 10px; color: var(--muted); background: #f2f4f0; font-size: 20px; }
+    .modal .brand { margin-bottom: 23px; }
+    .modal h2 { margin: 0 0 8px; font-size: 25px; letter-spacing: -.8px; }
+    .modal-intro { margin: 0 0 21px; color: var(--muted); font-size: 13px; line-height: 1.6; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-bottom: 20px; padding: 4px; border-radius: 11px; background: #f1f3ef; }
+    .tab { min-height: 37px; border: 0; border-radius: 8px; color: var(--muted); background: transparent; font-size: 13px; font-weight: 700; }
+    .tab.active { color: var(--ink); background: white; box-shadow: 0 1px 4px #17231e14; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px 10px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { color: #4b5a51; font-size: 12px; font-weight: 700; }
+    .field input { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid #dfe5dc; border-radius: 10px; outline: none; color: var(--ink); background: white; font-size: 13px; }
+    .field input:focus { border-color: #6a9c79; box-shadow: 0 0 0 3px #4f8d5f17; }
+    .form-help { grid-column: 1 / -1; margin: 0; color: #839087; font-size: 11px; line-height: 1.5; }
+    .form-error { display: none; margin: 13px 0 0; color: #a53d33; font-size: 12px; }
+    .form-error.show { display: block; }
+    .modal-submit { width: 100%; margin-top: 19px; }
+    .success-state { display: none; padding: 20px 0 4px; text-align: center; }
+    .success-icon { width: 56px; height: 56px; display: grid; place-items: center; margin: 0 auto 15px; border-radius: 18px; color: var(--green); background: var(--mint); font-size: 24px; }
+    .success-state p { margin: 0 0 20px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+    .success-state .button { width: 100%; }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 34px, 560px); }
+      .topbar { height: 70px; }
+      .nav { display: none; }
+      .nav-actions { gap: 2px; }
+      .nav-actions .button { min-height: 39px; padding: 0 12px; font-size: 12px; }
+      .hero { grid-template-columns: 1fr; gap: 34px; padding: 42px 0 49px; }
+      h1 { max-width: 510px; font-size: clamp(43px, 11vw, 60px); letter-spacing: -2.6px; }
+      .hero-copy { font-size: 15px; }
+      .visual { min-height: 360px; }
+      .benefits { padding: 43px 0 49px; }
+      .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+      .section-heading h2 { font-size: 27px; }
+      .benefit-grid { grid-template-columns: repeat(2, 1fr); }
+      .benefit { min-height: 126px; }
+      .spot-grid { grid-template-columns: 1fr; }
+      .spot { display: grid; grid-template-columns: 34% 1fr; }
+      .spot-art { height: 100%; min-height: 160px; }
+      .spot-content { padding: 15px 13px; }
+      .rent-header { align-items: start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .shell { width: calc(100% - 28px); }
+      .brand { font-size: 21px; }
+      .brand-mark { width: 31px; height: 31px; }
+      .hero-actions { align-items: stretch; flex-direction: column; }
+      .hero-actions .button { width: 100%; }
+      .visual { min-height: 320px; }
+      .floating-note { right: 3%; bottom: 8%; font-size: 11px; }
+      .benefit-grid { gap: 9px; }
+      .benefit { padding: 14px; }
+      .benefit strong { font-size: 12px; }
+      .modal { padding: 25px 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="shell topbar">
+    <a class="brand" href="#" aria-label="smoothr нүүр хуудас">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 13.5h16M6.5 13.5l1.3-4a2 2 0 0 1 1.9-1.4h4.6a2 2 0 0 1 1.9 1.4l1.3 4M6.5 13.5v3m11-3v3M7 16.5h10M8 11h.01M16 11h.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 13.5h16v3H4z" fill="currentColor" opacity=".23"/></svg></span>
+      smoothr
+    </a>
+    <nav class="nav" aria-label="Үндсэн цэс">
+      <a href="#shiidel">Шийдэл</a><a href="#davuu-tal">Давуу тал</a>
+      <a href="#turees" class="rent-link" hidden>Зогсоолууд</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="button button-quiet" data-open-auth="login">Нэвтрэх</button>
+      <button class="button button-primary" data-open-auth="signup">Бүртгүүлэх</button>
+    </div>
+  </header>
+  <main>
+    <section class="shell hero" id="shiidel">
+      <div>
+        <span class="eyebrow"><span class="eyebrow-dot"></span> Улаанбаатарын ухаалаг зогсоол</span>
+        <h1>Хотын хэмнэлээ<br><em>smoothr</em>-ээр ол.</h1>
+        <p class="hero-copy">Зогсоолоо урьдчилан олоод, цаг зав болон сэтгэл санаагаа хэмнэ. Жолооч, зогсоол эзэмшигч хоёрыг нэг дор холбосон цогц шийдэл.</p>
+        <div class="hero-actions">
+          <a class="button button-outline" href="#davuu-tal" style="display:inline-flex;align-items:center;text-decoration:none">Давуу тал харах</a>
+        </div>
+        <p class="fine-print">Бүртгүүлээд өөрт ойр зогсоолоо хэдхэн алхмаар олоорой.</p>
+      </div>
+      <div class="visual" aria-label="Зогсоол хайх газрын зураг">
+        <div class="city"></div>
+        <div class="parking-card">
+          <div class="map"><div class="map-road"></div><div class="map-pin"><span>P</span></div></div>
+          <div class="card-label">Таны ойролцоох зогсоол <span class="available">Сул</span></div>
+          <div class="card-address">Сүхбаатар дүүрэг · 350 м</div>
+          <div class="card-price"><span>Цагаар түрээслэх</span><strong>₮2,000 <span style="font-size:11px;font-weight:500;color:#64736b">/ цаг</span></strong></div>
+        </div>
+        <div class="floating-note"><span class="note-icon">✓</span> Захиалга баталгаажлаа</div>
+      </div>
+    </section>
+    <section class="shell benefits" id="davuu-tal">
+      <div class="section-heading">
+        <h2>Зогсоол олдохоор<br>хот илүү тайван.</h2>
+        <p>Жижиг өөрчлөлтөөс илүү чөлөөтэй, цэвэр, аюулгүй хотын хөдөлгөөн эхэлнэ.</p>
+      </div>
+      <div class="benefit-grid">
+        <article class="benefit"><span class="benefit-icon">↗</span><strong>Түгжрэлийг бууруулах цогц шийдэл</strong></article>
+        <article class="benefit"><span class="benefit-icon">◷</span><strong>Цаг хугацааг хэмнэнэ</strong></article>
+        <article class="benefit"><span class="benefit-icon">♡</span><strong>Стрессийг бууруулна</strong></article>
+        <article class="benefit"><span class="benefit-icon">✳</span><strong>Агаарын бохирдлыг бууруулна</strong></article>
+        <article class="benefit"><span class="benefit-icon">♫</span><strong>Хотын дуу чимээг багасгана</strong></article>
+        <article class="benefit"><span class="benefit-icon">◇</span><strong>Автомашины замын ослыг багасгана</strong></article>
+      </div>
+    </section>
+    <section class="shell rent-section" id="turees">
+      <div class="rent-header">
+        <div><span class="eyebrow"><span class="eyebrow-dot"></span> Танд тохирох зогсоол</span><h2 style="margin-top:13px">Ойрхон зогсоолоо сонгоорой.</h2><p>Байршил, үнэ, сул зогсоолоо хараад шууд захиалаарай.</p></div>
+        <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="button button-outline" id="back-home" type="button">← Нүүр</button><button class="button button-outline" id="edit-profile">Профайл засах</button><button class="button button-primary" id="start-renting" type="button">Зогсоол түрээслэх <span aria-hidden="true">→</span></button></div>
+      </div>
+      <div class="spot-grid" id="spot-list">
+        <article class="spot"><div class="spot-art"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name">Төв номын сангийн зогсоол</h3><div class="spot-address">Сүхбаатар дүүрэг · 350 м</div><div class="spot-bottom"><div><strong>₮2,000</strong><small> / цаг</small></div><button type="button" class="reserve">Захиалах</button></div></div></article>
+        <article class="spot"><div class="spot-art" style="background:#e8e9da"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name">Улсын их дэлгүүр</h3><div class="spot-address">Чингэлтэй дүүрэг · 650 м</div><div class="spot-bottom"><div><strong>₮2,500</strong><small> / цаг</small></div><button type="button" class="reserve">Захиалах</button></div></div></article>
+        <article class="spot"><div class="spot-art" style="background:#dce9e8"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name">Төв цэнгэлдэх хүрээлэн</h3><div class="spot-address">Хан-Уул дүүрэг · 1.2 км</div><div class="spot-bottom"><div><strong>₮1,800</strong><small> / цаг</small></div><button type="button" class="reserve">Захиалах</button></div></div></article>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell footer-inner"><a class="brand" href="#" style="font-size:17px"><span class="brand-mark" style="width:28px;height:28px;border-radius:9px"><span style="font-size:13px;font-weight:800">s</span></span>smoothr</a><span>Хотын хэмнэлээ ол. © 2025 smoothr</span></div></footer>
+  <div class="modal-backdrop" id="auth-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Хаах">×</button>
+      <div id="auth-content">
+        <a class="brand" href="#"><span class="brand-mark" aria-hidden="true"><span style="font-size:15px;font-weight:800">s</span></span>smoothr</a>
+        <h2 id="modal-title">Тавтай морил.</h2>
+        <p class="modal-intro">Үргэлжлүүлэхийн тулд мэдээллээ оруулна уу.</p>
+        <div class="tabs" role="tablist" aria-label="Бүртгэлийн төрөл">
+          <button class="tab active" id="login-tab" type="button" role="tab" aria-selected="true">Нэвтрэх</button>
+          <button class="tab" id="signup-tab" type="button" role="tab" aria-selected="false">Бүртгүүлэх</button>
+        </div>
+        <form id="profile-form">
+          <div class="form-grid">
+            <div class="field full"><label for="email">Gmail хаяг</label><input id="email" name="email" type="email" placeholder="ner@gmail.com" autocomplete="email" required></div>
+            <div class="field full"><label for="car-number">Машины улсын дугаар</label><input id="car-number" name="car-number" type="text" placeholder="Жишээ: 1234 УБА" pattern="[0-9]{4}\s?[A-Za-zА-ЯӨҮЁа-яөүё]{3}" title="4 тоо, дараа нь 3 үсэг оруулна уу. Жишээ: 1234 УБА" autocomplete="off" required></div>
+            <div class="field full"><label for="password">Нууц үг</label><input id="password" name="password" type="password" placeholder="8-аас доошгүй англи үсэг" pattern="[A-Za-z]{8,}" title="8-аас доошгүй англи үсэг оруулна уу." minlength="8" autocomplete="new-password" required></div>
+            <p class="form-help">Машины дугаар 4 тоо, 3 үсэгтэй. Нууц үг 8-аас доошгүй англи үсэгтэй байна.</p>
+          </div>
+          <p class="form-error" id="form-error" role="alert">Мэдээллээ шалгаад дахин оролдоно уу.</p>
+          <button class="button button-primary modal-submit" type="submit">Үргэлжлүүлэх <span aria-hidden="true">→</span></button>
+        </form>
+      </div>
+      <div class="success-state" id="success-state">
+        <div class="success-icon">✓</div><h2>Бүртгэл бэлэн боллоо!</h2>
+        <p>Одоо ойрхон зогсоолуудаас сонгоод түрээсээ эхлүүлээрэй.</p>
+        <button class="button button-primary" id="show-rent" type="button">Түрээслэх <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const modal = document.querySelector("#auth-modal");
+    const authContent = document.querySelector("#auth-content");
+    const successState = document.querySelector("#success-state");
+    const form = document.querySelector("#profile-form");
+    const formError = document.querySelector("#form-error");
+    const loginTab = document.querySelector("#login-tab");
+    const signupTab = document.querySelector("#signup-tab");
+    const rentSection = document.querySelector("#turees");
+    const rentLink = document.querySelector(".rent-link");
+    let activeTab = "login";
+
+    function openAuth(tab) {
+      activeTab = tab;
+      authContent.style.display = "block";
+      successState.style.display = "none";
+      formError.classList.remove("show");
+      loginTab.classList.toggle("active", tab === "login");
+      signupTab.classList.toggle("active", tab === "signup");
+      loginTab.setAttribute("aria-selected", String(tab === "login"));
+      signupTab.setAttribute("aria-selected", String(tab === "signup"));
+      document.querySelector("#modal-title").textContent = tab === "login" ? "Нэвтрэх" : "Бүртгүүлэх";
+      document.querySelector(".modal-intro").textContent = tab === "login"
+        ? "Нэвтрэхийн тулд мэдээллээ оруулна уу."
+        : "Бүртгүүлэхийн тулд мэдээллээ оруулна уу.";
+      document.querySelector(".modal-submit").innerHTML = `${tab === "login" ? "Нэвтрэх" : "Бүртгүүлэх"} <span aria-hidden="true">→</span>`;
+      document.querySelector("#password").autocomplete = tab === "login" ? "current-password" : "new-password";
+      modal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      document.querySelector("#email").focus();
+    }
+    function closeAuth() {
+      modal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-open-auth]").forEach(button => button.addEventListener("click", () => openAuth(button.dataset.openAuth)));
+    loginTab.addEventListener("click", () => openAuth("login"));
+    signupTab.addEventListener("click", () => openAuth("signup"));
+    document.querySelector(".modal-close").addEventListener("click", closeAuth);
+    modal.addEventListener("click", event => { if (event.target === modal) closeAuth(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && modal.classList.contains("open")) closeAuth(); });
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const email = document.querySelector("#email").value.trim();
+      const carNumber = document.querySelector("#car-number").value.trim().replace(/\s/g, "");
+      if (!email.toLowerCase().endsWith("@gmail.com") || !/^[0-9]{4}[A-Za-zА-ЯӨҮЁа-яөүё]{3}$/.test(carNumber) || !/^[A-Za-z]{8,}$/.test(document.querySelector("#password").value)) {
+        formError.textContent = "Gmail, машины дугаар болон 8-аас доошгүй англи үсэгтэй нууц үгээ шалгана уу.";
+        formError.classList.add("show");
+        return;
+      }
+      formError.classList.remove("show");
+      authContent.style.display = "none";
+      successState.style.display = "block";
+      sessionStorage.setItem("smoothr-profile", JSON.stringify({ email, carNumber, mode: activeTab }));
+    });
+    function showRentals() {
+      closeAuth();
+      rentSection.classList.add("visible");
+      rentLink.hidden = false;
+      document.body.classList.add("rent-page");
+      history.pushState({ page: "rentals" }, "", "#turees");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    function showHome() {
+      document.body.classList.remove("rent-page");
+      rentSection.classList.remove("visible");
+      rentLink.hidden = true;
+      history.pushState({ page: "home" }, "", location.pathname);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    document.querySelector("#show-rent").addEventListener("click", showRentals);
+    document.querySelector("#start-renting").addEventListener("click", () => {
+      document.querySelector("#spot-list").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    document.querySelector("#back-home").addEventListener("click", showHome);
+    document.querySelector(".topbar .brand").addEventListener("click", event => {
+      if (!document.body.classList.contains("rent-page")) return;
+      event.preventDefault();
+      showHome();
+    });
+    rentLink.addEventListener("click", event => {
+      event.preventDefault();
+      showRentals();
+    });
+    window.addEventListener("popstate", () => {
+      const onRentalsPage = location.hash === "#turees" && sessionStorage.getItem("smoothr-profile");
+      document.body.classList.toggle("rent-page", Boolean(onRentalsPage));
+      rentSection.classList.toggle("visible", Boolean(onRentalsPage));
+    });
+    document.querySelector("#edit-profile").addEventListener("click", () => {
+      authContent.style.display = "block";
+      successState.style.display = "none";
+      openAuth("login");
+    });
+    document.querySelectorAll(".reserve").forEach(button => button.addEventListener("click", () => {
+      button.textContent = "Сонгогдлоо ✓";
+      button.disabled = true;
+      button.style.background = "#e7f2e8";
+      button.style.color = "#34704c";
+    }));
+  </script>
+</body>
+</html>
