@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#fff8f0" id="theme-color-meta">
+  <meta name="theme-color" content="#f6f9ff" id="theme-color-meta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -159,15 +159,18 @@
     .provider-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .provider-form input, .provider-form select { width: 100%; min-height: 43px; padding: 0 12px; border: 1px solid var(--control-border); border-radius: 10px; outline: none; color: var(--ink); background: var(--surface); font-size: 13px; }
     .provider-form input:focus, .provider-form select:focus { border-color: #efcfa8; box-shadow: 0 0 0 3px #d8752417; }
-    .provider-form .provider-name, .provider-form .provider-address { grid-column: 1 / -1; }
-    .provider-submit { grid-column: 1 / -1; width: 100%; }
+    .provider-form .provider-name, .provider-form .provider-location, .provider-submit, .provider-success { grid-column: 1 / -1; }
+    .provider-location { display: grid; gap: 8px; }
+    .provider-location-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .provider-location-heading strong { font-size: 13px; }
+    .provider-location-status { margin: 0; color: var(--muted); font-size: 12px; }
+    .provider-location-status.error { color: #c86524; }
+    .provider-location-map { width: 100%; height: 230px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); }
+    .provider-location-actions { display: flex; justify-content: flex-end; }
+    .provider-location-actions .button { min-height: 36px; font-size: 12px; }
+    .provider-submit { width: 100%; }
     .provider-success { display: none; grid-column: 1 / -1; margin: 0; color: var(--green-dark); font-size: 12px; font-weight: 700; }
     .provider-success.show { display: block; }
-    .map-heading { display: flex; justify-content: space-between; align-items: end; gap: 16px; margin: 28px 0 12px; }
-    .map-heading h3 { margin: 0; font-size: 20px; }
-    .map-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
-    .map-approx { color: var(--muted); font-size: 11px; }
-    .parking-map { z-index: 0; width: 100%; height: 390px; margin-bottom: 27px; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: var(--surface-soft); }
     .parking-map-marker { width: 32px; height: 38px; display: grid; place-items: center; border: 3px solid white; border-radius: 50% 50% 50% 4px; color: white; background: var(--green); box-shadow: 0 3px 10px #806c3155; font-size: 13px; font-weight: 800; transform: rotate(-45deg); }
     .parking-map-marker span { transform: rotate(45deg); }
     .leaflet-popup-content-wrapper, .leaflet-popup-tip { color: var(--ink); background: var(--surface); }
@@ -183,6 +186,9 @@
     .spot-content { padding: 16px; }
     .spot-name { margin: 0 0 5px; font-size: 15px; }
     .spot-address { color: var(--muted); font-size: 12px; }
+    .spot-status { display: inline-flex; margin: 10px 0 0; padding: 5px 9px; border-radius: 999px; color: var(--green-dark); background: var(--surface-soft); font-size: 11px; font-weight: 800; }
+    .spot-status.rented { color: #92400e; background: #fef3c7; }
+    :root[data-theme="dark"] .spot-status.rented { color: #fde68a; background: #422006; }
     .spot-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
     .spot-bottom strong { font-size: 15px; }
     .spot-bottom small { color: var(--muted); font-size: 11px; }
@@ -235,15 +241,14 @@
       .benefit-grid { grid-template-columns: repeat(2, 1fr); }
       .benefit { min-height: 126px; }
       .spot-grid { grid-template-columns: 1fr; }
-      .parking-map { height: 320px; }
-      .map-heading { align-items: start; flex-direction: column; }
       .spot { display: grid; grid-template-columns: 34% 1fr; }
       .spot-art { height: 100%; min-height: 160px; }
       .spot-content { padding: 15px 13px; }
       .rent-header { align-items: start; flex-direction: column; }
       .provider-section { grid-template-columns: 1fr; }
       .provider-form { grid-template-columns: 1fr; }
-      .provider-form .provider-name, .provider-form .provider-address, .provider-submit, .provider-success { grid-column: 1; }
+      .provider-form .provider-name, .provider-form .provider-location, .provider-submit, .provider-success { grid-column: 1; }
+      .provider-location-heading { align-items: flex-start; flex-direction: column; }
     }
     @media (max-width: 420px) {
       .shell { width: calc(100% - 28px); }
@@ -307,9 +312,6 @@
     .rent-header .eyebrow { border-color: #ffffff45; color: #fff4e8; background: #ffffff18; }
     .rent-header .button-outline { border-color: #ffffff68; color: white; background: #ffffff12; }
     .rent-header .button-outline:hover { background: #ffffff24; }
-    .map-heading { margin-top: 0; margin-bottom: 16px; }
-    .map-heading h3 { font-size: 24px; letter-spacing: -.6px; }
-    .parking-map { height: 430px; margin-bottom: 34px; border-radius: 24px; box-shadow: 0 16px 38px #b85b2418; }
     .spot-grid { gap: 18px; }
     .spot { border-radius: 20px; box-shadow: 0 12px 30px #b85b2410; transition: transform .2s, box-shadow .2s; }
     .spot:hover { transform: translateY(-4px); box-shadow: 0 18px 34px #b85b2420; }
@@ -328,7 +330,6 @@
     :root[data-theme="dark"] .spot { box-shadow: 0 12px 30px #00000024; }
     :root[data-theme="dark"] .spot-art { background: linear-gradient(145deg, #2b1d12, #35271f); }
     :root[data-theme="dark"] .spot-art::after { background: #efdfd1; }
-    :root[data-theme="dark"] .parking-map { box-shadow: 0 16px 38px #0000002e; }
     @media (max-width: 760px) {
       .topbar { height: 66px; margin-top: 10px; padding: 0 10px; border-radius: 15px; }
       .nav-actions { gap: 0; }
@@ -345,7 +346,6 @@
       body.rent-page .rent-section { padding-top: 18px; }
       .rent-header { align-items: start; padding: 24px 20px; border-radius: 20px; }
       .rent-header h2 { font-size: 30px; }
-      .parking-map { height: 320px; border-radius: 19px; }
       .spot { border-radius: 16px; }
     }
     @media (max-width: 420px) {
@@ -370,6 +370,114 @@
       .spot-content { padding: 13px 11px; }
       .spot-name { font-size: 13px; }
       .spot-bottom button { min-height: 34px; padding: 0 10px; }
+    }
+    :root {
+      color-scheme: light;
+      --ink: #12243a;
+      --muted: #64748b;
+      --green: #15803d;
+      --green-dark: #166534;
+      --blue: #22c55e;
+      --blue-dark: #15803d;
+      --mint: #dcfce7;
+      --paper: #f6fbf7;
+      --line: #deebe1;
+      --surface: #fff;
+      --surface-soft: #f0f8f2;
+      --control-border: #d5e5d9;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #e8f5eb;
+      --muted: #a7c0ad;
+      --green: #4ade80;
+      --green-dark: #86efac;
+      --blue: #4ade80;
+      --blue-dark: #86efac;
+      --mint: #173d28;
+      --paper: #0e1c13;
+      --line: #294733;
+      --surface: #14251a;
+      --surface-soft: #1b3122;
+      --control-border: #365540;
+    }
+    body:not(.rent-page) { background: radial-gradient(circle at 90% 8%, #eaf7ed 0, transparent 26%), var(--paper); }
+    .topbar { border-color: var(--line); border-radius: 18px; background: rgba(255,255,255,.92); box-shadow: 0 8px 30px #174b2810; }
+    .brand-mark { background: var(--green); box-shadow: 0 6px 16px #15803d2e; }
+    .brand-mark svg circle { fill: var(--green); }
+    .nav a:hover, .button-quiet:hover { color: var(--green-dark); background: var(--surface-soft); }
+    .button-primary, .nav-actions .button-primary, .spot-bottom button { color: #fff; background: var(--green); box-shadow: 0 6px 16px #15803d24; }
+    .button-primary:hover, .spot-bottom button:hover { background: var(--green-dark); }
+    .button-outline, .language-toggle, .theme-toggle { border-color: var(--control-border); color: var(--ink); background: var(--surface); }
+    .hero { border-color: #d8e9dc; background: linear-gradient(135deg, #fff 5%, #f4faf5 72%, #e8f5eb); box-shadow: 0 24px 64px #245a3210; }
+    .hero::before, .hero::after { border-color: #bbd9c255; }
+    .hero::after { background: #dcfce770; }
+    .hero .eyebrow { border-color: #d6e8d9; color: #166534; background: #fff; }
+    .hero .eyebrow-dot { background: var(--green); box-shadow: 0 0 0 5px #15803d20; }
+    .eyebrow-dot { box-shadow: 0 0 0 4px #15803d20; }
+    .hero h1 { color: var(--ink); }
+    .hero h1 em { color: var(--green); }
+    .hero-copy { color: var(--muted); }
+    .hero .button-outline { border-color: var(--control-border); color: var(--ink); background: #fff; }
+    .hero .hero-actions .button-outline:last-child { border-color: var(--green); color: #fff; background: var(--green); }
+    .hero .button-outline:hover { background: var(--surface-soft); }
+    .hero .install-help, .hero .fine-print { color: var(--muted); }
+    .visual { border-color: #d5e7d8; background: linear-gradient(145deg, #eaf7ed, #dff0e3); box-shadow: inset 0 1px #fff9; }
+    .visual::before, .visual::after { border-color: #fff9; }
+    .city { background: #c9e8d0; }
+    .parking-card { border-color: #e0ebe2; box-shadow: 0 20px 55px #1c4d2a1c; }
+    .map-pin, .parking-map-marker { background: var(--green); }
+    .map-pin { box-shadow: 0 5px 14px #15803d40; }
+    .map { background: #e8f4eb; }
+    .note-icon { color: var(--green-dark); background: #eaf7ed; }
+    .available { color: #166534; background: #eaf7ed; }
+    .benefit { border-color: var(--line); background: linear-gradient(145deg, #fff, #f8fcf8); box-shadow: 0 8px 24px #174b2808; }
+    .benefit-icon { color: var(--green-dark); background: #eaf7ed; }
+    .rent-header { align-items: flex-start; padding: 26px 30px; border-color: var(--line); border-radius: 22px; color: var(--ink); background: linear-gradient(125deg, #fff, #f0f8f2); box-shadow: 0 12px 34px #174b280b; }
+    .rent-header h2 { color: var(--ink); }
+    .rent-header p { color: var(--muted); }
+    .rent-header .eyebrow { border-color: #d6e8d9; color: #166534; background: #fff; }
+    .rent-header .button-outline { border-color: var(--control-border); color: var(--ink); background: #fff; }
+    .rent-header .button-outline:hover { background: var(--surface-soft); }
+    .provider-section, .rental-notifications { border-color: var(--line); border-radius: 18px; box-shadow: 0 8px 24px #174b2808; }
+    .rental-notifications { border-color: #bfdfc6; }
+    .rental-notifications li { background: var(--surface-soft); }
+    .rental-toast { border-color: #bfdfc6; box-shadow: 0 12px 36px #174b2824; }
+    .provider-location-map { border-color: var(--line); box-shadow: 0 12px 32px #174b280b; }
+    .provider-location-status { color: var(--muted); }
+    .provider-location-status.error { color: #c2413b; }
+    .spot { border-color: var(--line); box-shadow: 0 10px 28px #174b280b; }
+    .spot:hover { box-shadow: 0 16px 34px #174b2816; }
+    .spot-art { background: linear-gradient(145deg, #eaf7ed, #dff0e3); }
+    .spot-art::after { background: #fff; }
+    .field input:focus, .provider-form input:focus, .provider-form select:focus { border-color: #4ade80; box-shadow: 0 0 0 3px #22c55e1c; }
+    .remember-row input { accent-color: var(--green); }
+    .tab.active { color: var(--green-dark); }
+    .success-icon { color: var(--green); background: #eaf7ed; }
+    .form-error { color: #c2413b; }
+    .modal { border: 1px solid var(--line); }
+    .leaflet-container a { color: var(--green-dark); }
+    :root[data-theme="dark"] body:not(.rent-page), :root[data-theme="dark"] body.rent-page { background: var(--paper); }
+    :root[data-theme="dark"] .topbar { border-color: var(--line); background: rgba(18,31,50,.94); box-shadow: 0 8px 30px #0003; }
+    :root[data-theme="dark"] .hero { border-color: var(--line); background: linear-gradient(135deg, #14251a, #1a3523); }
+    :root[data-theme="dark"] .hero .eyebrow, :root[data-theme="dark"] .rent-header .eyebrow { border-color: var(--control-border); color: #bbf7d0; background: #1b3122; }
+    :root[data-theme="dark"] .hero .button-outline, :root[data-theme="dark"] .rent-header .button-outline { border-color: var(--control-border); color: var(--ink); background: var(--surface); }
+    :root[data-theme="dark"] .visual { border-color: var(--control-border); background: linear-gradient(145deg, #1e4a30, #163521); }
+    :root[data-theme="dark"] .city { background: #245538; }
+    :root[data-theme="dark"] .map { background: #1b3122; }
+    :root[data-theme="dark"] .benefit, :root[data-theme="dark"] .provider-section, :root[data-theme="dark"] .rental-notifications, :root[data-theme="dark"] .spot { background: var(--surface); box-shadow: 0 10px 28px #0003; }
+    :root[data-theme="dark"] .rent-header { border-color: var(--line); color: var(--ink); background: linear-gradient(125deg, #14251a, #1b3122); }
+    :root[data-theme="dark"] .spot-art { background: linear-gradient(145deg, #1e4a30, #1a3926); }
+    :root[data-theme="dark"] .spot-art::after { background: #e7eefb; }
+    :root[data-theme="dark"] .rental-notifications li { background: var(--surface-soft); }
+    :root[data-theme="dark"] .rental-toast { border-color: var(--control-border); background: var(--surface); }
+    @media (max-width: 760px) {
+      .rent-header { padding: 24px 20px; }
+      .provider-location-heading { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 420px) {
+      .rent-header { padding: 22px 16px; }
+      .rent-header h2 { font-size: 27px; }
     }
   </style>
 </head>
@@ -449,7 +557,14 @@
         </div>
         <form class="provider-form" id="provider-form">
           <input class="provider-name" id="provider-name" type="text" required maxlength="60" placeholder="Зогсоолын нэр" data-i18n-placeholder="providerNamePlaceholder">
-          <input class="provider-address" id="provider-address" type="text" required maxlength="100" placeholder="Хаяг / байршил" data-i18n-placeholder="providerAddressPlaceholder">
+          <div class="provider-location">
+            <div class="provider-location-heading">
+              <strong data-i18n="providerLocationTitle">Газрын зураг дээр байршлаа сонгоно уу</strong>
+              <div class="provider-location-actions"><button class="button button-outline" id="provider-use-location" type="button" data-i18n="providerUseLocation">Миний байршил</button></div>
+            </div>
+            <p class="provider-location-status" id="provider-location-status" role="status" aria-live="polite" data-i18n="providerLocationHelp">Газрын зураг дээр дарж зогсоолын байршлаа тэмдэглэнэ үү.</p>
+            <div class="provider-location-map" id="provider-location-map" role="application" aria-label="Зогсоолын байршил сонгох газрын зураг" data-i18n-aria="providerLocationMapLabel"></div>
+          </div>
           <input id="provider-price" type="number" required min="500" max="100000" step="100" placeholder="Үнэ (₮ / цаг, доод хэмжээ 500)" data-i18n-placeholder="providerPricePlaceholder" title="Цагийн үнэ хамгийн багадаа ₮500 байна." data-i18n-title="providerPriceTitle">
           <select id="provider-district" required>
             <option value="" data-i18n="providerDistrictPlaceholder">Дүүрэг сонгох</option>
@@ -467,15 +582,10 @@
           <p class="provider-success" id="provider-success" role="status" aria-live="polite"></p>
         </form>
       </section>
-      <div class="map-heading">
-        <div><h3 data-i18n="mapTitle">Газрын зураг</h3><p data-i18n="mapDescription">Ойролцоох зогсоолуудыг газрын зураг дээрээс хараарай.</p></div>
-        <span class="map-approx" data-i18n="mapApprox">Байршлууд ойролцоогоор тэмдэглэгдсэн</span>
-      </div>
-      <div class="parking-map" id="parking-map" role="application" aria-label="Зогсоолын газрын зураг" data-i18n-aria="parkingMapLabel"></div>
       <div class="spot-grid" id="spot-list">
-        <article class="spot" id="spot-library"><div class="spot-art"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotLibrary">Төв номын сангийн зогсоол</h3><div class="spot-address" data-i18n="districtSukhbaatar">Сүхбаатар дүүрэг · 350 м</div><div class="spot-bottom"><div><strong>₮2,000</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
-        <article class="spot" id="spot-department-store"><div class="spot-art" style="background:#fff0df"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotDepartmentStore">Улсын их дэлгүүр</h3><div class="spot-address" data-i18n="districtChingeltei">Чингэлтэй дүүрэг · 650 м</div><div class="spot-bottom"><div><strong>₮2,500</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
-        <article class="spot" id="spot-stadium"><div class="spot-art" style="background:#fff0df"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotStadium">Төв цэнгэлдэх хүрээлэн</h3><div class="spot-address" data-i18n="districtKhanUul">Хан-Уул дүүрэг · 1.2 км</div><div class="spot-bottom"><div><strong>₮1,800</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
+        <article class="spot" id="spot-library" data-spot-id="spot-library"><div class="spot-art"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotLibrary">Төв номын сангийн зогсоол</h3><div class="spot-address" data-i18n="districtSukhbaatar">Сүхбаатар дүүрэг · 350 м</div><p class="spot-status" aria-live="polite"></p><div class="spot-bottom"><div><strong>₮2,000</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
+        <article class="spot" id="spot-department-store" data-spot-id="spot-department-store"><div class="spot-art" style="background:#fff0df"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotDepartmentStore">Улсын их дэлгүүр</h3><div class="spot-address" data-i18n="districtChingeltei">Чингэлтэй дүүрэг · 650 м</div><p class="spot-status" aria-live="polite"></p><div class="spot-bottom"><div><strong>₮2,500</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
+        <article class="spot" id="spot-stadium" data-spot-id="spot-stadium"><div class="spot-art" style="background:#fff0df"><div class="map-pin"><span>P</span></div></div><div class="spot-content"><h3 class="spot-name" data-i18n="spotStadium">Төв цэнгэлдэх хүрээлэн</h3><div class="spot-address" data-i18n="districtKhanUul">Хан-Уул дүүрэг · 1.2 км</div><p class="spot-status" aria-live="polite"></p><div class="spot-bottom"><div><strong>₮1,800</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div></div></article>
       </div>
     </section>
   </main>
@@ -553,17 +663,18 @@
         providerTitle: "Зогсоол түрээслүүлэх",
         providerCopy: "Өөрийн сул зогсоолын мэдээллийг бүртгүүлж, бусад хэрэглэгчид түрээслүүлэх боломжтой болгоорой.",
         providerNamePlaceholder: "Зогсоолын нэр",
-        providerAddressPlaceholder: "Хаяг / байршил",
+        providerLocationTitle: "Газрын зураг дээр байршлаа сонгоно уу",
+        providerLocationHelp: "Газрын зураг дээр дарж зогсоолын байршлаа тэмдэглэнэ үү.",
+        providerLocationSelected: "Сонгосон байршил: {lat}, {lng}",
+        providerLocationMapLabel: "Зогсоолын байршил сонгох газрын зураг",
+        providerLocationRequired: "Зогсоолоо нэмэхийн өмнө газрын зураг дээр байршлаа сонгоно уу.",
+        providerUseLocation: "Миний байршил",
+        providerLocationUnavailable: "Таны байршлыг авах боломжгүй байна. Газрын зураг дээр өөрөө тэмдэглэнэ үү.",
         providerPricePlaceholder: "Үнэ (₮ / цаг, доод хэмжээ 500)",
         providerPriceTitle: "Цагийн үнэ хамгийн багадаа ₮500 байна.",
         providerDistrictPlaceholder: "Дүүрэг сонгох",
         providerSubmit: "Зогсоол нэмэх",
         providerAdded: "Зогсоол амжилттай нэмэгдлээ.",
-        mapTitle: "Газрын зураг",
-        mapDescription: "Ойролцоох зогсоолуудыг газрын зураг дээрээс хараарай.",
-        mapApprox: "Байршлууд ойролцоогоор тэмдэглэгдсэн",
-        parkingMapLabel: "Зогсоолын газрын зураг",
-        mapDetails: "Дэлгэрэнгүй",
         mapUnavailable: "Газрын зураг ачаалж чадсангүй. Интернэт холболтоо шалгаад дахин ачаална уу.",
         backHome: "← Нүүр",
         editProfile: "Профайл засах",
@@ -575,8 +686,16 @@
         districtKhanUul: "Хан-Уул дүүрэг · 1.2 км",
         reserve: "Захиалах",
         selected: "Сонгогдлоо ✓",
+        ownSpotStatus: "Таны зогсоол",
+        ownSpotRentedStatus: "Таны зогсоол · түрээслэгдсэн",
+        rentedByYouStatus: "Та түрээслэсэн",
+        rentedStatus: "Түрээслэгдсэн",
+        rentalConfirmed: "Түрээс баталгаажлаа. Энэ зогсоол таны нэр дээр түрээслэгдсэн.",
+        rentalOwnerNotification: "Таны зогсоол түрээслэгдлээ: {spot}",
+        rentalUnavailable: "Энэ зогсоол аль хэдийн түрээслэгдсэн байна.",
+        loginRequiredToRent: "Түрээслэхийн тулд эхлээд нэвтэрнэ үү.",
+        ownSpotCannotRent: "Та өөрийн зогсоолыг түрээслэх боломжгүй.",
         rentalNotificationsTitle: "Түрээсийн мэдэгдэл",
-        rentalNotificationMessage: "Таны зогсоолыг түрээслэв: {spot}",
         rentalNotificationSaveError: "Мэдэгдлийг хадгалж чадсангүй. Хөтчийн storage тохиргоогоо шалгана уу.",
         footer: "Хотын хэмнэлээ ол. © 2025 UrSpot",
         close: "Хаах",
@@ -642,17 +761,18 @@
         providerTitle: "Rent out your parking spot",
         providerCopy: "Add your available parking spot so other customers can rent it.",
         providerNamePlaceholder: "Parking spot name",
-        providerAddressPlaceholder: "Address / location",
+        providerLocationTitle: "Choose your spot on the map",
+        providerLocationHelp: "Click the map to pin your parking spot location.",
+        providerLocationSelected: "Selected location: {lat}, {lng}",
+        providerLocationMapLabel: "Select parking spot location on map",
+        providerLocationRequired: "Select a location on the map before adding your spot.",
+        providerUseLocation: "Use my location",
+        providerLocationUnavailable: "Could not get your location. Please select it on the map.",
         providerPricePlaceholder: "Price (₮ / hour, minimum 500)",
         providerPriceTitle: "Hourly price must be at least ₮500.",
         providerDistrictPlaceholder: "Select district",
         providerSubmit: "Add parking spot",
         providerAdded: "Your parking spot was added successfully.",
-        mapTitle: "Map",
-        mapDescription: "Explore nearby parking spots on the map.",
-        mapApprox: "Locations are approximate",
-        parkingMapLabel: "Parking locations map",
-        mapDetails: "Details",
         mapUnavailable: "The map could not load. Check your internet connection and reload the page.",
         backHome: "← Home",
         editProfile: "Edit profile",
@@ -664,8 +784,16 @@
         districtKhanUul: "Khan-Uul District · 1.2 km",
         reserve: "Book",
         selected: "Selected ✓",
+        ownSpotStatus: "Your spot",
+        ownSpotRentedStatus: "Your spot · rented",
+        rentedByYouStatus: "Rented by you",
+        rentedStatus: "Rented",
+        rentalConfirmed: "Booking confirmed. This spot is now rented under your account.",
+        rentalOwnerNotification: "Your parking spot was rented: {spot}",
+        rentalUnavailable: "This parking spot has already been rented.",
+        loginRequiredToRent: "Log in before renting a parking spot.",
+        ownSpotCannotRent: "You cannot rent your own parking spot.",
         rentalNotificationsTitle: "Rental notifications",
-        rentalNotificationMessage: "Your parking spot was rented: {spot}",
         rentalNotificationSaveError: "Could not save the rental notification. Check your browser storage settings.",
         footer: "Find your city rhythm. © 2025 UrSpot",
         close: "Close",
@@ -699,7 +827,7 @@
     let currentTheme = localStorage.getItem("urspot-theme") === "dark" ? "dark" : "light";
     function applyTheme() {
       document.documentElement.dataset.theme = currentTheme;
-      document.querySelector('meta[name="theme-color"]').content = currentTheme === "dark" ? "#24180f" : "#fff8f0";
+      document.querySelector('meta[name="theme-color"]').content = currentTheme === "dark" ? "#0c1524" : "#f6f9ff";
       document.querySelectorAll(".theme-toggle").forEach(toggle => {
         toggle.textContent = currentTheme === "dark" ? "☀" : "☾";
         toggle.setAttribute("aria-label", currentLanguage === "mn"
@@ -729,6 +857,13 @@
       document.querySelectorAll("[data-i18n-title]").forEach(element => {
         element.title = language[element.dataset.i18nTitle];
       });
+      if (selectedParkingCoordinates) {
+        providerLocationStatus.textContent = language.providerLocationSelected
+          .replace("{lat}", selectedParkingCoordinates[0].toFixed(5))
+          .replace("{lng}", selectedParkingCoordinates[1].toFixed(5));
+      } else if (!providerLocationStatus.classList.contains("error")) {
+        providerLocationStatus.textContent = language.providerLocationHelp;
+      }
       const districtNames = currentLanguage === "en"
         ? ["Sukhbaatar District", "Chingeltei District", "Khan-Uul District", "Bayangol District", "Bayanzurkh District", "Songinokhairkhan District", "Baganuur District", "Bagakhangai District", "Nalaikh District"]
         : ["Сүхбаатар дүүрэг", "Чингэлтэй дүүрэг", "Хан-Уул дүүрэг", "Баянгол дүүрэг", "Баянзүрх дүүрэг", "Сонгинохайрхан дүүрэг", "Багануур дүүрэг", "Багахангай дүүрэг", "Налайх дүүрэг"];
@@ -751,7 +886,7 @@
       document.querySelector("#modal-title").textContent = language[activeTab];
       document.querySelector(".modal-intro").textContent = language[`${activeTab}Intro`];
       document.querySelector(".modal-submit").firstElementChild.textContent = language[activeTab];
-      updateMapPopups();
+      renderParkingStatuses();
       renderRentalNotifications();
       applyTheme();
     }
@@ -776,47 +911,41 @@
     const rentLink = document.querySelector(".rent-link");
     const installButton = document.querySelector("#install-app");
     const installHelp = document.querySelector("#install-help");
-    const mapContainer = document.querySelector("#parking-map");
-    let parkingMap;
-    const parkingLocations = [
-      { coordinates: [47.9185, 106.9171], nameKey: "spotLibrary", price: "₮2,000", cardId: "spot-library" },
-      { coordinates: [47.9183, 106.9147], nameKey: "spotDepartmentStore", price: "₮2,500", cardId: "spot-department-store" },
-      { coordinates: [47.9021, 106.9158], nameKey: "spotStadium", price: "₮1,800", cardId: "spot-stadium" }
-    ];
-    const parkingMarkers = [];
+    const providerLocationMapContainer = document.querySelector("#provider-location-map");
+    const providerLocationStatus = document.querySelector("#provider-location-status");
+    const providerPriceInput = document.querySelector("#provider-price");
+    let providerLocationMap;
+    let providerLocationMarker;
+    let selectedParkingCoordinates;
     let activeTab = "login";
     let rentalToastTimeout;
 
-    function getRentalNotifications() {
+    function getRentalRecords() {
       try {
-        const notifications = JSON.parse(localStorage.getItem("urspot-rental-notifications") || "[]");
-        return Array.isArray(notifications)
-          ? notifications.filter(notification => typeof notification.spotName === "string" && Number.isFinite(notification.createdAt))
-          : [];
+        const rentals = JSON.parse(localStorage.getItem("urspot-rentals") || "[]");
+        return Array.isArray(rentals) ? rentals : [];
       } catch (error) {
-        console.error("Could not read rental notifications.", error);
+        console.error("Could not read rental records.", error);
         return [];
       }
     }
 
     function renderRentalNotifications() {
-      const notifications = getRentalNotifications();
+      const email = getCurrentProfile()?.email;
+      const notifications = email ? getRentalRecords().filter(rental => rental.ownerEmail === email) : [];
       rentalNotificationList.replaceChildren();
       rentalNotifications.classList.toggle("visible", notifications.length > 0);
 
-      notifications.forEach(notification => {
+      notifications.forEach(rental => {
         const item = document.createElement("li");
         const message = document.createElement("span");
         const time = document.createElement("time");
-        const spotName = notification.spotNameKey
-          ? translations[currentLanguage][notification.spotNameKey]
-          : notification.spotName;
-        message.textContent = translations[currentLanguage].rentalNotificationMessage.replace("{spot}", spotName);
-        time.dateTime = new Date(notification.createdAt).toISOString();
+        message.textContent = translations[currentLanguage].rentalOwnerNotification.replace("{spot}", rental.spotName);
+        time.dateTime = new Date(rental.createdAt).toISOString();
         time.textContent = new Intl.DateTimeFormat(currentLanguage === "mn" ? "mn-MN" : "en-US", {
           dateStyle: "medium",
           timeStyle: "short"
-        }).format(notification.createdAt);
+        }).format(rental.createdAt);
         item.append(message, time);
         rentalNotificationList.append(item);
       });
@@ -829,37 +958,79 @@
       rentalToastTimeout = window.setTimeout(() => rentalToast.classList.remove("visible"), 6000);
     }
 
+    function renderParkingStatuses() {
+      const profile = getCurrentProfile();
+      const rentals = getRentalRecords();
+      document.querySelectorAll(".spot").forEach(card => {
+        const spotId = card.dataset.spotId;
+        const ownerEmail = card.dataset.ownerEmail || "";
+        const booking = rentals.find(rental => rental.spotId === spotId);
+        const isOwner = Boolean(profile?.email && ownerEmail === profile.email);
+        const status = card.querySelector(".spot-status");
+        const button = card.querySelector(".reserve");
+        if (!status || !button) return;
+
+        if (booking) {
+          status.textContent = isOwner
+            ? translations[currentLanguage].ownSpotRentedStatus
+            : Boolean(profile?.email && booking.renterEmail === profile.email)
+              ? translations[currentLanguage].rentedByYouStatus
+              : translations[currentLanguage].rentedStatus;
+          status.classList.add("rented");
+          button.disabled = true;
+          button.textContent = profile?.email && booking.renterEmail === profile.email
+            ? translations[currentLanguage].selected
+            : translations[currentLanguage].rentedStatus;
+        } else if (isOwner) {
+          status.textContent = translations[currentLanguage].ownSpotStatus;
+          status.classList.remove("rented");
+          button.disabled = true;
+          button.textContent = translations[currentLanguage].ownSpotStatus;
+        } else {
+          status.textContent = "";
+          status.classList.remove("rented");
+          button.disabled = false;
+          button.textContent = translations[currentLanguage].reserve;
+        }
+      });
+    }
+
     function recordParkingRental(button) {
-      if (button.disabled) return;
+      const profile = getCurrentProfile();
+      if (!profile?.email) {
+        showRentalToast(translations[currentLanguage].loginRequiredToRent);
+        return;
+      }
       const card = button.closest(".spot");
+      const spotId = card.dataset.spotId;
+      const ownerEmail = card.dataset.ownerEmail || "";
+      if (ownerEmail === profile.email) {
+        showRentalToast(translations[currentLanguage].ownSpotCannotRent);
+        return;
+      }
+      const rentals = getRentalRecords();
+      if (rentals.some(rental => rental.spotId === spotId)) {
+        renderParkingStatuses();
+        showRentalToast(translations[currentLanguage].rentalUnavailable);
+        return;
+      }
       const spotName = card.querySelector(".spot-name").textContent.trim();
-      const spotNameKeys = {
-        "spot-library": "spotLibrary",
-        "spot-department-store": "spotDepartmentStore",
-        "spot-stadium": "spotStadium"
-      };
-      const notification = {
+      const rental = {
         id: crypto.randomUUID(),
+        spotId,
         spotName,
-        spotNameKey: spotNameKeys[card.id],
+        ownerEmail,
+        renterEmail: profile.email,
         createdAt: Date.now()
       };
-      button.dataset.reserved = "true";
-      button.textContent = translations[currentLanguage].selected;
-      button.disabled = true;
-      button.style.background = "#fff0df";
-      button.style.color = "#b85b24";
 
       try {
-        const notifications = [notification, ...getRentalNotifications()].slice(0, 20);
-        localStorage.setItem("urspot-rental-notifications", JSON.stringify(notifications));
+        localStorage.setItem("urspot-rentals", JSON.stringify([...rentals, rental]));
+        renderParkingStatuses();
         renderRentalNotifications();
-        const localizedSpotName = notification.spotNameKey
-          ? translations[currentLanguage][notification.spotNameKey]
-          : spotName;
-        showRentalToast(translations[currentLanguage].rentalNotificationMessage.replace("{spot}", localizedSpotName));
+        showRentalToast(translations[currentLanguage].rentalConfirmed);
       } catch (error) {
-        console.error("Could not save rental notification.", error);
+        console.error("Could not save the parking rental.", error);
         showRentalToast(translations[currentLanguage].rentalNotificationSaveError);
       }
     }
@@ -890,54 +1061,40 @@
       return String(value).replace(/[&<>'"]/g, character => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
     }
 
-    function addParkingMarker(location) {
-      if (!parkingMap || !window.L) return;
-      const icon = L.divIcon({
-        className: "",
-        html: '<span class="parking-map-marker"><span>P</span></span>',
-        iconSize: [32, 38],
-        iconAnchor: [16, 36]
-      });
-      const marker = L.marker(location.coordinates, { icon }).addTo(parkingMap);
-      marker.bindPopup("");
-      parkingMarkers.push({ marker, location });
-      updateMapPopups();
-    }
-
     function renderCustomParkingSpots() {
       document.querySelectorAll(".custom-parking-spot").forEach(card => card.remove());
       let spots = [];
-      try { spots = JSON.parse(localStorage.getItem("urspot-custom-parking") || "[]"); } catch (error) { spots = []; }
+      try {
+        const storedSpots = JSON.parse(localStorage.getItem("urspot-custom-parking") || "[]");
+        spots = Array.isArray(storedSpots) ? storedSpots : [];
+      } catch (error) {
+        console.error("Could not read custom parking spots.", error);
+      }
 
       spots.forEach((spot, index) => {
-        const cardId = `custom-spot-${index}`;
+        const spotId = spot.id || `custom-spot-${index}`;
+        spot.id = spotId;
         const article = document.createElement("article");
         article.className = "spot custom-parking-spot";
-        article.id = cardId;
+        article.id = spotId;
+        article.dataset.spotId = spotId;
+        article.dataset.ownerEmail = spot.ownerEmail || "";
         article.innerHTML = `
           <div class="spot-art" style="background:#fff0df"><div class="map-pin"><span>P</span></div></div>
           <div class="spot-content">
             <h3 class="spot-name">${escapeHtml(spot.name)}</h3>
-            <div class="spot-address">${escapeHtml(spot.district)} · ${escapeHtml(spot.address)}</div>
+            <div class="spot-address">${escapeHtml(spot.district)} · ${escapeHtml(spot.address || `${Number(spot.latitude).toFixed(5)}, ${Number(spot.longitude).toFixed(5)}`)}</div>
+            <p class="spot-status" aria-live="polite"></p>
             <div class="spot-bottom"><div><strong>₮${Number(spot.price).toLocaleString("mn-MN")}</strong><small data-i18n="perHour"> / цаг</small></div><button type="button" class="reserve" data-i18n="reserve">Захиалах</button></div>
           </div>`;
         spotList.appendChild(article);
-
-        const existing = parkingLocations.find(location => location.cardId === cardId);
-        if (!existing) {
-          const hash = [...spot.name].reduce((total, character) => total + character.charCodeAt(0), 0);
-          const location = {
-            coordinates: [47.912 + ((hash % 70) - 35) / 10000, 106.911 + ((hash % 90) - 45) / 10000],
-            name: spot.name,
-            price: `₮${Number(spot.price).toLocaleString("mn-MN")}`,
-            cardId
-          };
-          parkingLocations.push(location);
-        }
+        article.querySelector('[data-i18n="perHour"]').textContent = translations[currentLanguage].perHour;
+        article.querySelector(".reserve").textContent = translations[currentLanguage].reserve;
 
         const reserveButton = article.querySelector(".reserve");
         reserveButton.addEventListener("click", () => recordParkingRental(reserveButton));
       });
+      renderParkingStatuses();
     }
     let installPrompt;
 
@@ -966,45 +1123,41 @@
     });
     updateInstallAvailability();
 
-    function updateMapPopups() {
-      parkingMarkers.forEach(({ marker, location }) => {
-        const language = translations[currentLanguage];
-        const name = location.name || (location.nameKey ? language[location.nameKey] : "Parking");
-        marker.setPopupContent(
-          `<strong>${name}</strong><br>${location.price}${language.perHour}<br><a href="#${location.cardId}">${language.mapDetails}</a>`
-        );
-      });
-    }
-
-    function initializeParkingMap() {
-      if (!window.L) {
-        mapContainer.textContent = translations[currentLanguage].mapUnavailable;
-        return;
-      }
-      if (!parkingMap) {
-        parkingMap = L.map(mapContainer);
-        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-          maxZoom: 19,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>'
-        }).addTo(parkingMap);
-        parkingLocations.forEach(location => {
-          const icon = L.divIcon({
+    function setProviderLocation(coordinates) {
+      selectedParkingCoordinates = [coordinates.lat, coordinates.lng];
+      if (providerLocationMarker) {
+        providerLocationMarker.setLatLng(coordinates);
+      } else {
+        providerLocationMarker = L.marker(coordinates, {
+          icon: L.divIcon({
             className: "",
             html: '<span class="parking-map-marker"><span>P</span></span>',
             iconSize: [32, 38],
-            iconAnchor: [16, 36],
-            popupAnchor: [0, -34]
-          });
-          const marker = L.marker(location.coordinates, { icon }).addTo(parkingMap);
-          marker.bindPopup("");
-          parkingMarkers.push({ marker, location });
-        });
-        updateMapPopups();
+            iconAnchor: [16, 36]
+          })
+        }).addTo(providerLocationMap);
       }
-      requestAnimationFrame(() => {
-        parkingMap.invalidateSize();
-        parkingMap.fitBounds(L.latLngBounds(parkingLocations.map(location => location.coordinates)), { padding: [36, 36], maxZoom: 15 });
-      });
+
+      providerLocationStatus.classList.remove("error");
+      providerLocationStatus.textContent = translations[currentLanguage].providerLocationSelected
+        .replace("{lat}", coordinates.lat.toFixed(5))
+        .replace("{lng}", coordinates.lng.toFixed(5));
+    }
+
+    function initializeProviderLocationMap() {
+      if (!window.L) {
+        providerLocationMapContainer.textContent = translations[currentLanguage].mapUnavailable;
+        return;
+      }
+      if (!providerLocationMap) {
+        providerLocationMap = L.map(providerLocationMapContainer).setView([47.9185, 106.9171], 12);
+        L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+          maxZoom: 19,
+          attribution: 'Tiles &copy; <a href="https://www.esri.com/">Esri</a> &mdash; Sources: Esri, HERE, Garmin, OpenStreetMap contributors, and the GIS user community'
+        }).addTo(providerLocationMap);
+        providerLocationMap.on("click", event => setProviderLocation(event.latlng));
+      }
+      requestAnimationFrame(() => providerLocationMap.invalidateSize());
     }
 
     document.querySelectorAll(".language-toggle").forEach(toggle => toggle.addEventListener("click", () => {
@@ -1020,14 +1173,19 @@
     applyLanguage();
     renderCustomParkingSpots();
     window.addEventListener("storage", event => {
-      if (event.key !== "urspot-rental-notifications" || !event.newValue) return;
+      if (event.key !== "urspot-rentals" || !event.newValue) return;
+      renderParkingStatuses();
       renderRentalNotifications();
-      const [latest] = getRentalNotifications();
-      if (latest) {
-        const spotName = latest.spotNameKey
-          ? translations[currentLanguage][latest.spotNameKey]
-          : latest.spotName;
-        showRentalToast(translations[currentLanguage].rentalNotificationMessage.replace("{spot}", spotName));
+      let updatedRentals;
+      try {
+        updatedRentals = JSON.parse(event.newValue);
+      } catch (error) {
+        console.error("Could not read updated rental records.", error);
+        return;
+      }
+      const latestRental = Array.isArray(updatedRentals) ? updatedRentals[updatedRentals.length - 1] : null;
+      if (latestRental?.ownerEmail === getCurrentProfile()?.email) {
+        showRentalToast(translations[currentLanguage].rentalOwnerNotification.replace("{spot}", latestRental.spotName));
       }
     });
 
@@ -1131,7 +1289,9 @@
       rentSection.classList.add("visible");
       rentLink.hidden = false;
       document.body.classList.add("rent-page");
-      initializeParkingMap();
+      renderParkingStatuses();
+      renderRentalNotifications();
+      initializeProviderLocationMap();
       history.pushState({ page: "rentals" }, "", "#turees");
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1166,7 +1326,9 @@
       document.body.classList.add("rent-page");
       rentSection.classList.add("visible");
       rentLink.hidden = false;
-      initializeParkingMap();
+      renderParkingStatuses();
+      renderRentalNotifications();
+      initializeProviderLocationMap();
     }
     document.querySelector("#edit-profile").addEventListener("click", () => {
       authContent.style.display = "block";
@@ -1176,27 +1338,80 @@
     document.querySelectorAll(".reserve").forEach(button => button.addEventListener("click", () => {
       recordParkingRental(button);
     }));
+    document.querySelector("#provider-use-location").addEventListener("click", () => {
+      if (!window.L || !providerLocationMap) {
+        providerLocationStatus.textContent = translations[currentLanguage].mapUnavailable;
+        providerLocationStatus.classList.add("error");
+        return;
+      }
+      if (!navigator.geolocation) {
+        providerLocationStatus.textContent = translations[currentLanguage].providerLocationUnavailable;
+        providerLocationStatus.classList.add("error");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        position => {
+          const coordinates = L.latLng(position.coords.latitude, position.coords.longitude);
+          setProviderLocation(coordinates);
+          providerLocationMap.setView(coordinates, 16);
+        },
+        error => {
+          console.error("Could not retrieve the device location.", error);
+          providerLocationStatus.textContent = translations[currentLanguage].providerLocationUnavailable;
+          providerLocationStatus.classList.add("error");
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
     providerForm.addEventListener("submit", event => {
       event.preventDefault();
       if (!providerForm.reportValidity()) return;
+      if (!selectedParkingCoordinates) {
+        providerLocationStatus.textContent = translations[currentLanguage].providerLocationRequired;
+        providerLocationStatus.classList.add("error");
+        providerLocationMapContainer.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
 
+      const owner = getCurrentProfile();
+      if (!owner?.email) {
+        providerSuccess.textContent = translations[currentLanguage].loginRequiredToRent;
+        providerSuccess.classList.add("show");
+        return;
+      }
       const spot = {
+        id: crypto.randomUUID(),
+        ownerEmail: owner.email,
         name: document.querySelector("#provider-name").value.trim(),
-        address: document.querySelector("#provider-address").value.trim(),
+        latitude: selectedParkingCoordinates[0],
+        longitude: selectedParkingCoordinates[1],
         price: Number(document.querySelector("#provider-price").value),
         district: document.querySelector("#provider-district").value
       };
-      if (!spot.name || !spot.address || !spot.district || !Number.isFinite(spot.price) || spot.price < 500) return;
+      if (!spot.name || !spot.district || !Number.isFinite(spot.latitude) || !Number.isFinite(spot.longitude) || !Number.isFinite(spot.price) || spot.price < 500) return;
 
       let spots = [];
-      try { spots = JSON.parse(localStorage.getItem("urspot-custom-parking") || "[]"); } catch (error) { spots = []; }
-      spots.push(spot);
-      localStorage.setItem("urspot-custom-parking", JSON.stringify(spots));
+      try {
+        const storedSpots = JSON.parse(localStorage.getItem("urspot-custom-parking") || "[]");
+        spots = Array.isArray(storedSpots) ? storedSpots : [];
+        spots.push(spot);
+        localStorage.setItem("urspot-custom-parking", JSON.stringify(spots));
+      } catch (error) {
+        console.error("Could not save the parking spot.", error);
+        providerSuccess.textContent = translations[currentLanguage].rentalNotificationSaveError;
+        providerSuccess.classList.add("show");
+        return;
+      }
       renderCustomParkingSpots();
-      const addedLocation = parkingLocations[parkingLocations.length - 1];
-      if (addedLocation && addedLocation.name === spot.name) addParkingMarker(addedLocation);
 
       providerForm.reset();
+      selectedParkingCoordinates = null;
+      if (providerLocationMarker) {
+        providerLocationMap.removeLayer(providerLocationMarker);
+        providerLocationMarker = null;
+      }
+      providerLocationStatus.classList.remove("error");
+      providerLocationStatus.textContent = translations[currentLanguage].providerLocationHelp;
       providerSuccess.textContent = translations[currentLanguage].providerAdded;
       providerSuccess.classList.add("show");
       setTimeout(() => providerSuccess.classList.remove("show"), 4000);
