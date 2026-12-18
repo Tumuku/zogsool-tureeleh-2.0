@@ -450,7 +450,7 @@
         <form class="provider-form" id="provider-form">
           <input class="provider-name" id="provider-name" type="text" required maxlength="60" placeholder="Зогсоолын нэр" data-i18n-placeholder="providerNamePlaceholder">
           <input class="provider-address" id="provider-address" type="text" required maxlength="100" placeholder="Хаяг / байршил" data-i18n-placeholder="providerAddressPlaceholder">
-          <input id="provider-price" type="number" required min="500" max="100000" step="100" placeholder="Үнэ (₮ / цаг)" data-i18n-placeholder="providerPricePlaceholder">
+          <input id="provider-price" type="number" required min="500" max="100000" step="100" placeholder="Үнэ (₮ / цаг, доод хэмжээ 500)" data-i18n-placeholder="providerPricePlaceholder" title="Цагийн үнэ хамгийн багадаа ₮500 байна." data-i18n-title="providerPriceTitle">
           <select id="provider-district" required>
             <option value="" data-i18n="providerDistrictPlaceholder">Дүүрэг сонгох</option>
             <option value="Сүхбаатар дүүрэг">Сүхбаатар дүүрэг</option>
@@ -554,7 +554,8 @@
         providerCopy: "Өөрийн сул зогсоолын мэдээллийг бүртгүүлж, бусад хэрэглэгчид түрээслүүлэх боломжтой болгоорой.",
         providerNamePlaceholder: "Зогсоолын нэр",
         providerAddressPlaceholder: "Хаяг / байршил",
-        providerPricePlaceholder: "Үнэ (₮ / цаг)",
+        providerPricePlaceholder: "Үнэ (₮ / цаг, доод хэмжээ 500)",
+        providerPriceTitle: "Цагийн үнэ хамгийн багадаа ₮500 байна.",
         providerDistrictPlaceholder: "Дүүрэг сонгох",
         providerSubmit: "Зогсоол нэмэх",
         providerAdded: "Зогсоол амжилттай нэмэгдлээ.",
@@ -642,7 +643,8 @@
         providerCopy: "Add your available parking spot so other customers can rent it.",
         providerNamePlaceholder: "Parking spot name",
         providerAddressPlaceholder: "Address / location",
-        providerPricePlaceholder: "Price (₮ / hour)",
+        providerPricePlaceholder: "Price (₮ / hour, minimum 500)",
+        providerPriceTitle: "Hourly price must be at least ₮500.",
         providerDistrictPlaceholder: "Select district",
         providerSubmit: "Add parking spot",
         providerAdded: "Your parking spot was added successfully.",
