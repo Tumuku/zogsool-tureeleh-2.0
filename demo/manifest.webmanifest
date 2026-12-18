@@ -1,15 +1,15 @@
 {
   "id": "./",
-  "name": "smoothr — Smart Parking",
-  "short_name": "smoothr",
-  "description": "Find nearby parking in Ulaanbaatar.",
+  "name": "UrSpot — Smart Parking",
+  "short_name": "UrSpot",
+  "description": "Find and reserve parking near you.",
   "lang": "mn",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f3f8fc",
-  "theme_color": "#2874d8",
+  "background_color": "#fff6f5",
+  "theme_color": "#9f3035",
   "icons": [
     {
       "src": "./icon-192.png",
